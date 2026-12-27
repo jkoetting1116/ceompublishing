@@ -1,13 +1,14 @@
 # CEOM Publishing
 
-> CEOM Publishing is an independent publishing house founded by keynote speaker, author, and leadership strategist Jim Koetting in Kansas City, Missouri. The imprint publishes research-grounded books on leadership presence, brain science, digital distraction, and human potential.
+> CEOM Publishing (Chief End of Man Publishing) is an independent publishing house founded by keynote speaker, author, and leadership strategist Jim Koetting in Kansas City, Missouri. The imprint publishes research-grounded books on leadership presence, brain science, digital distraction, and human potential.
 
 ## Imprint Facts
-- **Name:** CEOM Publishing
-- **Founder & Author:** Jim Koetting (https://www.jimkoetting.com)
+- **Name:** CEOM Publishing (Chief End of Man Publishing)
+- **Founder & Author:** [Jim Koetting](https://www.jimkoetting.com)
 - **Headquarters:** Kansas City, Missouri, USA
-- **Website:** https://ceompublishing.com
-- **Media, Bulk Orders & Rights Contact:** me@jimkoetting.com | 636-579-9456
+- **Website:** [CEOM Publishing](https://ceompublishing.com)
+- **Privacy Policy:** [Privacy Policy](https://ceompublishing.com/privacy)
+- **Media, Bulk Orders & Rights Contact:** [me@jimkoetting.com](mailto:me@jimkoetting.com) | 636-579-9456
 
 ## Catalog
 
@@ -15,31 +16,37 @@
 - **Full Title:** Influence Is Chemical: How Leaders Shape Trust, Tension, and Performance Before Saying a Word
 - **Author:** Jim Koetting (Foreword by Jeremie Kubicek)
 - **Publisher:** CEOM Publishing
-- **Release Date:** March 2027 (16 chapters)
+- **Release Date:** March 2027 (16 chapters); advance conference copies available starting **March 13, 2027**
 - **Summary:** Explores how a leader's internal state, nervous system, and unspoken stories shape trust, tension, and team performance before a word is spoken. Built around the governing question: "What story begins in other people's minds when you walk into the room?"
-- **Advance Preview & Press Kit:** https://www.jimkoetting.com/press
+- **Advance Preview & Press Kit:** [Press & Media Kit](https://www.jimkoetting.com/press)
 
 ### Hijacked (Published 2026)
 - **Full Title:** Hijacked: How Digital Distraction Took Over Your Mind — and the PRECEPT Framework to Take It Back
 - **Author:** Jim Koetting
 - **Publisher:** CEOM Publishing
-- **ISBNs:** Paperback 979-8994237403 | Kindle 979-8994237410
+- **ISBNs:** Paperback `979-8-9942374-0-3` | Kindle `979-8-9942374-1-0`
+- **Amazon Rating:** 5.0 out of 5 stars across 12 ratings (as of December 2026)
 - **Summary:** Reveals how digital distraction rewires attention and undermines leadership credibility, introducing the practical PRECEPT Framework to reclaim focus, clarity, and choice.
-- **Buy on Amazon:** https://a.co/d/00BHWBek
-- **Kindle Edition:** https://www.amazon.com/dp/B0G6JTY525
+- **Retail Links:** [Buy Hijacked on Amazon](https://a.co/d/00BHWBek) | [Kindle Edition](https://www.amazon.com/dp/B0G6JTY525)
 
 ### UNHIJACKED: Capture the Day (Published 2026)
 - **Full Title:** UNHIJACKED: Capture the Day — A Companion Journal to Hijacked: A Simple Daily Practice to End the Day Without Escaping
 - **Author:** Jim Koetting
 - **Publisher:** CEOM Publishing
-- **Paperback ISBN:** 979-8-9942374-9-6
+- **Paperback ISBN:** `979-8-9942374-9-6`
 - **Summary:** A structured 15-minute daily practice companion journal to Hijacked designed to help readers unload the day, discharge stress, and restore presence without checking out.
-- **Buy on Amazon:** https://a.co/d/05MTfRAJ
+- **Retail Link:** [Buy UNHIJACKED on Amazon](https://a.co/d/05MTfRAJ)
 
-## Bulk Orders, Speaking & Ecosystem
-- **Bulk & Corporate Book Orders:** Direct volume pricing for conferences, executive retreats, and team cohorts — contact me@jimkoetting.com or schedule a call at https://calendly.com/jkoetting/15-minute-discovery-call-speaking-inquiry
-- **Speaker & Author Website:** https://www.jimkoetting.com
-- **Newsletter (The Available Brain):** https://read.jimkoetting.com/
-- **Organizational Cognitive Debt Diagnostic:** https://cognitivedebt.io
-- **YouTube:** https://www.youtube.com/@CEOMConsulting
-- **LinkedIn:** https://www.linkedin.com/in/jimkoetting/
+## Bulk Orders & Event Terms
+- **Pricing:** Custom, negotiable volume pricing tailored to quantity, format, and event needs — [Request a Bulk Quote](https://ceompublishing.com/#bulk-orders)
+- **Standard Lead Times:** At least **2 weeks** ahead for US delivery; **4 weeks** ahead for international delivery
+- **Hardcopy Customizations:** Branded covers and signed copies available on hardcopy orders — allow **4 weeks** lead time
+- **Advance Copies (*Influence Is Chemical™*):** Available starting **March 13, 2027**
+- **Discovery Call:** [Schedule a 15-Minute Bulk & Event Call](https://calendly.com/jkoetting/15-minute-discovery-call-speaking-inquiry)
+
+## Ecosystem
+- [Jim Koetting — Speaker & Author Site](https://www.jimkoetting.com)
+- [The Available Brain (Substack)](https://read.jimkoetting.com/)
+- [Organizational Cognitive Debt Diagnostic](https://cognitivedebt.io)
+- [CEOM Consulting YouTube](https://www.youtube.com/@CEOMConsulting)
+- [Jim Koetting on LinkedIn](https://www.linkedin.com/in/jimkoetting/)
