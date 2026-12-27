@@ -21,30 +21,130 @@
 
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Structured Data -->
+  <!-- Structured Data (SEO / AEO / GEO Knowledge Graph) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "CEOM Publishing",
-    "url": "https://ceompublishing.com",
-    "email": "me@jimkoetting.com",
-    "telephone": "+1-636-579-9456",
-    "founder": {
-      "@type": "Person",
-      "name": "Jim Koetting",
-      "url": "https://www.jimkoetting.com"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kansas City",
-      "addressRegion": "MO",
-      "addressCountry": "US"
-    },
-    "sameAs": [
-      "https://www.jimkoetting.com",
-      "https://www.youtube.com/@CEOMConsulting",
-      "https://www.linkedin.com/in/jimkoetting/"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ceompublishing.com/#organization",
+        "name": "CEOM Publishing",
+        "url": "https://ceompublishing.com",
+        "logo": "https://ceompublishing.com/ceom-publishing-logo.png",
+        "description": "Independent publishing house founded by Jim Koetting focused on leadership presence, brain science, digital distraction, and human potential.",
+        "email": "me@jimkoetting.com",
+        "telephone": "+1-636-579-9456",
+        "founder": {
+          "@id": "https://www.jimkoetting.com/#person"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Kansas City",
+          "addressRegion": "MO",
+          "addressCountry": "US"
+        },
+        "sameAs": [
+          "https://www.jimkoetting.com",
+          "https://www.youtube.com/@CEOMConsulting",
+          "https://www.linkedin.com/in/jimkoetting/",
+          "https://read.jimkoetting.com/"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.jimkoetting.com/#person",
+        "name": "Jim Koetting",
+        "url": "https://www.jimkoetting.com",
+        "jobTitle": "Keynote Speaker, Author & Leadership Advisor",
+        "worksFor": {
+          "@id": "https://ceompublishing.com/#organization"
+        },
+        "sameAs": [
+          "https://www.jimkoetting.com",
+          "https://www.linkedin.com/in/jimkoetting/",
+          "https://www.youtube.com/@CEOMConsulting",
+          "https://read.jimkoetting.com/",
+          "https://cognitivedebt.io"
+        ]
+      },
+      {
+        "@type": "Book",
+        "@id": "https://ceompublishing.com/#influence-is-chemical",
+        "name": "Influence Is Chemical: How Leaders Shape Trust, Tension, and Performance Before Saying a Word",
+        "author": { "@id": "https://www.jimkoetting.com/#person" },
+        "publisher": { "@id": "https://ceompublishing.com/#organization" },
+        "datePublished": "2027-03",
+        "bookFormat": "https://schema.org/Hardcover",
+        "inLanguage": "en",
+        "image": "https://ceompublishing.com/influence-is-chemical-cover.jpg",
+        "url": "https://ceompublishing.com/#forthcoming",
+        "description": "Explores how a leader's internal state, nervous system, and unspoken stories shape trust, tension, and team performance before a word is spoken. Foreword by Jeremie Kubicek."
+      },
+      {
+        "@type": "Book",
+        "@id": "https://ceompublishing.com/#hijacked",
+        "name": "Hijacked: How Digital Distraction Took Over Your Mind — and the PRECEPT Framework to Take It Back",
+        "author": { "@id": "https://www.jimkoetting.com/#person" },
+        "publisher": { "@id": "https://ceompublishing.com/#organization" },
+        "datePublished": "2026",
+        "isbn": "9798994237403",
+        "inLanguage": "en",
+        "image": "https://ceompublishing.com/hijacked-cover.jpg",
+        "url": "https://a.co/d/00BHWBek",
+        "description": "Reveals how digital distraction quietly rewires attention and undermines leadership credibility, introducing the practical PRECEPT Framework to reclaim focus and presence."
+      },
+      {
+        "@type": "Book",
+        "@id": "https://ceompublishing.com/#unhijacked",
+        "name": "UNHIJACKED: Capture the Day — A Companion Journal to Hijacked",
+        "author": { "@id": "https://www.jimkoetting.com/#person" },
+        "publisher": { "@id": "https://ceompublishing.com/#organization" },
+        "datePublished": "2026",
+        "isbn": "9798994237496",
+        "inLanguage": "en",
+        "image": "https://ceompublishing.com/unhijacked-cover.jpg",
+        "url": "https://a.co/d/05MTfRAJ",
+        "description": "A structured 15-minute daily practice companion journal to Hijacked designed to help readers unload the day, discharge stress, and restore presence without escaping."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ceompublishing.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is CEOM Publishing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CEOM Publishing is an independent publishing house based in Kansas City, Missouri, founded by keynote speaker and leadership strategist Jim Koetting. The imprint publishes research-backed books on leadership presence, brain science, attention, and human potential."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What books are published by CEOM Publishing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CEOM Publishing's catalog includes Hijacked: How Digital Distraction Took Over Your Mind — and the PRECEPT Framework to Take It Back (2026), its companion journal UNHIJACKED: Capture the Day (2026), and the forthcoming flagship title Influence Is Chemical™: How Leaders Shape Trust, Tension, and Performance Before Saying a Word (March 2027)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can organizations order bulk copies for conferences or teams?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Event planners and organizations can request volume pricing or speaking-plus-book bundles by emailing me@jimkoetting.com or scheduling a 15-minute discovery call through jimkoetting.com."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When does Influence Is Chemical™ release and how can I preview it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Influence Is Chemical™ by Jim Koetting (with a foreword by Jeremie Kubicek) is scheduled for release in March 2027. A free advance preview—including the Table of Contents, Preface, and Introduction—is available at jimkoetting.com/press."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
@@ -423,6 +523,54 @@
               CognitiveDebt.io →
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ (AEO / GEO Direct Answers) -->
+    <section class="section section-white" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Frequently Asked Questions</p>
+          <h2>About CEOM Publishing &amp; Our Books</h2>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3>What is CEOM Publishing?</h3>
+            <p>
+              CEOM Publishing is an independent publishing house based in Kansas City, Missouri, founded by
+              keynote speaker and leadership strategist Jim Koetting. The imprint publishes research-backed,
+              field-tested books at the intersection of leadership presence, brain science, and human attention.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>What books are published by CEOM Publishing?</h3>
+            <p>
+              Our catalog includes <em>Hijacked: How Digital Distraction Took Over Your Mind — and the PRECEPT
+              Framework to Take It Back</em> (2026), its companion journal <em>UNHIJACKED: Capture the Day</em>
+              (2026), and the forthcoming flagship book <em>Influence Is Chemical™: How Leaders Shape Trust,
+              Tension, and Performance Before Saying a Word</em> (March 2027).
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>How can organizations order bulk copies for events or teams?</h3>
+            <p>
+              Conference planners, executive teams, and companies can request volume pricing or speaking-plus-book
+              packages directly by emailing <a href="mailto:me@jimkoetting.com" class="text-link">me@jimkoetting.com</a>
+              or booking a 15-minute discovery call.
+            </p>
+          </article>
+
+          <article class="faq-item">
+            <h3>When does <em>Influence Is Chemical™</em> release?</h3>
+            <p>
+              <em>Influence Is Chemical™</em> (featuring a foreword by Jeremie Kubicek) is scheduled for release
+              in March 2027. Readers, planners, and media producers can request the free advance preview at
+              <a href="https://www.jimkoetting.com/press" target="_blank" rel="noopener noreferrer" class="text-link">jimkoetting.com/press</a>.
+            </p>
+          </article>
         </div>
       </div>
     </section>
