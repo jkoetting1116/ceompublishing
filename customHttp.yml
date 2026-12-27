@@ -8,7 +8,7 @@ customHeaders:
       - key: 'X-Content-Type-Options'
         value: 'nosniff'
       - key: 'Content-Security-Policy'
-        value: "default-src 'self'; img-src 'self' https://cdn.prod.website-files.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.execute-api.us-east-1.amazonaws.com https://crm.zoho.com; frame-ancestors 'none';"
+        value: "default-src 'self'; img-src 'self' https://cdn.prod.website-files.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.execute-api.us-east-1.amazonaws.com https://flow.zoho.com https://crm.zoho.com https://*.zohoapis.com; frame-ancestors 'none';"
   - pattern: '*.css'
     headers:
       - key: 'Cache-Control'

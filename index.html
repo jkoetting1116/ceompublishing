@@ -998,8 +998,122 @@
       block.hidden = false;
     }
 
+    // =========================================================================
+    // Marketing Attribution Capture (UTMs + Ad Click IDs + Referrer)
+    // Captures Google Ads (gclid), Meta (fbclid), LinkedIn (li_fat_id),
+    // Microsoft Ads (msclkid), and all 5 standard UTM parameters.
+    // Persists first-touch (90 days, localStorage) and last-touch (sessionStorage).
+    // =========================================================================
+    const ATTRIBUTION_KEYS = [
+      'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+      'gclid', 'fbclid', 'li_fat_id', 'msclkid'
+    ];
+    const FIRST_TOUCH_KEY = 'ceom_first_touch_v1';
+    const LAST_TOUCH_KEY = 'ceom_last_touch_v1';
+    const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+
+    function captureAttribution() {
+      const params = new URLSearchParams(window.location.search);
+      const current = {};
+      let hasCampaignParams = false;
+
+      ATTRIBUTION_KEYS.forEach((key) => {
+        const val = params.get(key);
+        if (val && val.trim()) {
+          current[key] = val.trim();
+          hasCampaignParams = true;
+        }
+      });
+
+      const now = Date.now();
+      const pageUrl = window.location.origin + window.location.pathname;
+      const extReferrer = (document.referrer && !document.referrer.startsWith(window.location.origin))
+        ? document.referrer
+        : '';
+
+      const snapshot = {
+        ...current,
+        landing_page: pageUrl,
+        referrer: extReferrer,
+        captured_at: new Date(now).toISOString(),
+        expires_at: now + NINETY_DAYS_MS
+      };
+
+      // Save first-touch (only if missing or expired)
+      try {
+        const existingFirst = JSON.parse(localStorage.getItem(FIRST_TOUCH_KEY) || 'null');
+        if (!existingFirst || (existingFirst.expires_at && existingFirst.expires_at < now)) {
+          localStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify(snapshot));
+        }
+      } catch (_) {}
+
+      // Save last-touch (always update when new UTMs/click IDs arrive, or initialize once per session)
+      try {
+        const existingLast = JSON.parse(sessionStorage.getItem(LAST_TOUCH_KEY) || 'null');
+        if (hasCampaignParams || !existingLast) {
+          sessionStorage.setItem(LAST_TOUCH_KEY, JSON.stringify({
+            ...(existingLast || {}),
+            ...snapshot,
+            referrer: extReferrer || (existingLast && existingLast.referrer) || ''
+          }));
+        }
+      } catch (_) {}
+    }
+
+    function getAttributionData() {
+      let first = {};
+      let last = {};
+      try { first = JSON.parse(localStorage.getItem(FIRST_TOUCH_KEY) || '{}') || {}; } catch (_) {}
+      try { last = JSON.parse(sessionStorage.getItem(LAST_TOUCH_KEY) || '{}') || {}; } catch (_) {}
+
+      const merged = { ...first, ...last };
+      const src = (merged.utm_source || '').toLowerCase();
+      const med = (merged.utm_medium || '').toLowerCase();
+      const ref = (merged.referrer || '').toLowerCase();
+
+      let leadSource = 'ceompublishing.com — Direct';
+      if (merged.gclid || (src.includes('google') && (med.includes('cpc') || med.includes('ppc') || med.includes('paid')))) {
+        leadSource = 'Google Ads';
+      } else if (merged.fbclid || src.includes('facebook') || src.includes('meta') || src.includes('instagram') || src === 'fb' || src === 'ig') {
+        leadSource = 'Meta Ads';
+      } else if (merged.li_fat_id || src.includes('linkedin') || src === 'li') {
+        leadSource = (med.includes('cpc') || med.includes('paid') || merged.li_fat_id) ? 'LinkedIn Ads' : 'LinkedIn Organic';
+      } else if (merged.msclkid || src.includes('bing') || src.includes('microsoft')) {
+        leadSource = 'Microsoft Ads';
+      } else if (src.includes('substack') || med.includes('email') || med.includes('newsletter')) {
+        leadSource = 'Email / Newsletter';
+      } else if (ref.includes('jimkoetting.com')) {
+        leadSource = 'Referral — jimkoetting.com';
+      } else if (ref.includes('google.') || ref.includes('bing.') || ref.includes('duckduckgo.') || ref.includes('perplexity.') || ref.includes('chatgpt.')) {
+        leadSource = 'Organic / AI Search';
+      } else if (merged.utm_source) {
+        leadSource = `Campaign — ${merged.utm_source}`;
+      } else if (merged.referrer) {
+        leadSource = 'Website Referral';
+      }
+
+      return {
+        Lead_Source: leadSource,
+        UTM_Source: merged.utm_source || '',
+        UTM_Medium: merged.utm_medium || '',
+        UTM_Campaign: merged.utm_campaign || '',
+        UTM_Term: merged.utm_term || '',
+        UTM_Content: merged.utm_content || '',
+        GCLID: merged.gclid || '',
+        FBCLID: merged.fbclid || '',
+        LI_Fat_ID: merged.li_fat_id || '',
+        MSCLKID: merged.msclkid || '',
+        Landing_Page: merged.landing_page || (window.location.origin + window.location.pathname),
+        Referrer: merged.referrer || '',
+        First_Touch_Source: first.utm_source || first.referrer || 'direct',
+        First_Touch_Campaign: first.utm_campaign || ''
+      };
+    }
+
+    captureAttribution();
+
     // Bulk Order Inquiry Form — Zoho CRM Endpoint + Safe Fallback
-    // Set ZOHO_LEAD_ENDPOINT to your AWS API Gateway / Lambda URL (which authenticates to Zoho CRM Leads API).
+    // Paste your Zoho Flow Webhook URL or AWS API Gateway URL below once ready:
     const ZOHO_LEAD_ENDPOINT = '';
 
     const bulkForm = document.getElementById('bulk-order-form');
@@ -1046,38 +1160,75 @@
           return;
         }
 
+        const attribution = getAttributionData();
+
         const payload = {
+          // Standard Zoho CRM Lead Fields
           First_Name: bulkForm.first_name.value.trim(),
           Last_Name: bulkForm.last_name.value.trim(),
           Company: bulkForm.company.value.trim(),
           Email: bulkForm.email.value.trim(),
           Phone: bulkForm.phone.value.trim(),
-          Lead_Source: 'ceompublishing.com — Bulk Order',
+          Lead_Source: attribution.Lead_Source,
           Lead_Status: 'New Inquiry',
-          Books: selectedBooks,
-          Quantity: Number(bulkForm.quantity.value),
-          Hardcopy_Options: hardcopyOptions,
+
+          // Bulk Order Details
+          Books_Requested: selectedBooks.join(', '),
+          Books_Array: selectedBooks,
+          Estimated_Quantity: Number(bulkForm.quantity.value),
+          Hardcopy_Options: hardcopyOptions.join(', '),
           Keynote_Speaker: keynoteEl.value,
           Event_Date: bulkForm.event_date.value,
           Venue: bulkForm.venue.value.trim(),
           Shipping_Destination: shippingEl.value,
-          Notes: bulkForm.notes.value.trim()
+          Notes: bulkForm.notes.value.trim(),
+
+          // Attribution (UTMs, Ad Click IDs, Referrer & First-Touch)
+          UTM_Source: attribution.UTM_Source,
+          UTM_Medium: attribution.UTM_Medium,
+          UTM_Campaign: attribution.UTM_Campaign,
+          UTM_Term: attribution.UTM_Term,
+          UTM_Content: attribution.UTM_Content,
+          GCLID: attribution.GCLID,
+          FBCLID: attribution.FBCLID,
+          LI_Fat_ID: attribution.LI_Fat_ID,
+          MSCLKID: attribution.MSCLKID,
+          Landing_Page: attribution.Landing_Page,
+          Referrer: attribution.Referrer,
+          First_Touch_Source: attribution.First_Touch_Source,
+          First_Touch_Campaign: attribution.First_Touch_Campaign,
+          Submitted_At: new Date().toISOString()
         };
 
+        const attributionLines = [
+          `Lead Source: ${payload.Lead_Source}`,
+          payload.UTM_Source ? `UTM Source: ${payload.UTM_Source}` : '',
+          payload.UTM_Medium ? `UTM Medium: ${payload.UTM_Medium}` : '',
+          payload.UTM_Campaign ? `UTM Campaign: ${payload.UTM_Campaign}` : '',
+          payload.UTM_Term ? `UTM Term: ${payload.UTM_Term}` : '',
+          payload.UTM_Content ? `UTM Content: ${payload.UTM_Content}` : '',
+          payload.GCLID ? `GCLID: ${payload.GCLID}` : '',
+          payload.FBCLID ? `FBCLID: ${payload.FBCLID}` : '',
+          payload.LI_Fat_ID ? `LI_Fat_ID: ${payload.LI_Fat_ID}` : '',
+          payload.Referrer ? `Referrer: ${payload.Referrer}` : ''
+        ].filter(Boolean);
+
         const descriptionLines = [
-          `Books Requested: ${payload.Books.join(', ')}`,
-          `Estimated Quantity: ${payload.Quantity}`,
-          `Hardcopy Options: ${payload.Hardcopy_Options.length ? payload.Hardcopy_Options.join(', ') : 'None'}`,
+          `Books Requested: ${payload.Books_Requested}`,
+          `Estimated Quantity: ${payload.Estimated_Quantity}`,
+          `Hardcopy Options: ${payload.Hardcopy_Options || 'Standard'}`,
           `Jim Koetting as Keynote Speaker: ${payload.Keynote_Speaker}`,
           `Event / Needed-By Date: ${payload.Event_Date}`,
           `Venue / City & Country: ${payload.Venue}`,
           `Shipping Destination: ${payload.Shipping_Destination}`,
-          payload.Notes ? `Notes: ${payload.Notes}` : ''
+          payload.Notes ? `Notes: ${payload.Notes}` : '',
+          '--- Attribution ---',
+          ...attributionLines
         ].filter(Boolean).join('\n');
 
         payload.Description = descriptionLines;
 
-        const mailtoSubject = encodeURIComponent(`Bulk Order Inquiry — ${payload.Company} (${payload.Quantity} copies)`);
+        const mailtoSubject = encodeURIComponent(`Bulk Order Inquiry — ${payload.Company} (${payload.Estimated_Quantity} copies)`);
         const mailtoBody = encodeURIComponent(
           `Contact: ${payload.First_Name} ${payload.Last_Name}\n` +
           `Organization: ${payload.Company}\n` +
@@ -1110,9 +1261,9 @@
         const summaryItems = [
           ['Contact', `${payload.First_Name} ${payload.Last_Name} (${payload.Company})`],
           ['Email', payload.Email],
-          ['Book(s)', payload.Books.join(', ')],
-          ['Quantity', `${payload.Quantity} copies`],
-          ['Hardcopy Options', payload.Hardcopy_Options.length ? payload.Hardcopy_Options.join(', ') : 'Standard'],
+          ['Book(s)', payload.Books_Requested],
+          ['Quantity', `${payload.Estimated_Quantity} copies`],
+          ['Hardcopy Options', payload.Hardcopy_Options || 'Standard'],
           ['Keynote Speaker', payload.Keynote_Speaker],
           ['Needed By', payload.Event_Date],
           ['Delivery', `${payload.Venue} (${payload.Shipping_Destination})`]
