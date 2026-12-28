@@ -1086,9 +1086,7 @@
         leadSource = 'Referral — jimkoetting.com';
       } else if (ref.includes('google.') || ref.includes('bing.') || ref.includes('duckduckgo.') || ref.includes('perplexity.') || ref.includes('chatgpt.')) {
         leadSource = 'Organic / AI Search';
-      } else if (merged.utm_source) {
-        leadSource = `Campaign — ${merged.utm_source}`;
-      } else if (merged.referrer) {
+      } else if (merged.referrer || merged.utm_source) {
         leadSource = 'Website Referral';
       }
 
@@ -1114,7 +1112,7 @@
 
     // Bulk Order Inquiry Form — Zoho CRM Endpoint + Safe Fallback
     // Paste your Zoho Flow Webhook URL or AWS API Gateway URL below once ready:
-    const ZOHO_LEAD_ENDPOINT = '';
+    const ZOHO_LEAD_ENDPOINT = 'https://jq6gpfss4g7vhaowk6hpxhljai0hxzfa.lambda-url.us-east-1.on.aws/';
 
     const bulkForm = document.getElementById('bulk-order-form');
     const errorBanner = document.getElementById('form-error-banner');
@@ -1197,7 +1195,8 @@
           Referrer: attribution.Referrer,
           First_Touch_Source: attribution.First_Touch_Source,
           First_Touch_Campaign: attribution.First_Touch_Campaign,
-          Submitted_At: new Date().toISOString()
+          Submitted_At: new Date().toISOString(),
+          website_url: bulkForm.website_url ? bulkForm.website_url.value.trim() : ''
         };
 
         const attributionLines = [
